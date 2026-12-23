@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письмо для Фарангиз</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;color:#6b1f4f;font:500 17px/1.5 Nunito,sans-serif;text-align:center;background:radial-gradient(circle at 15% 10%,#ffd9c7,transparent 45%),radial-gradient(circle at 90% 85%,#cdb4ff,transparent 50%),linear-gradient(160deg,#ffc2da,#f7b0e0) fixed}
+main{width:min(92vw,430px);margin:20px 0;padding:34px 24px;border-radius:36px;background:rgba(255,250,252,.78);border:1px solid #fff;box-shadow:0 30px 70px rgba(150,40,110,.28),inset 0 0 40px #fff;position:relative;z-index:1}
+h1{font:400 2.3rem/1.2 'Marck Script',cursive;margin:0 0 16px;color:#b0246f}
+section{display:none}section.on{display:block;animation:in .7s}
+@keyframes in{from{opacity:0}}
+button{display:block;width:100%;margin:10px 0;padding:15px;border:0;border-radius:40px;font:700 1.05rem Nunito,sans-serif;cursor:pointer;color:#8a2162;background:linear-gradient(#fff,#ffe3f0);box-shadow:0 6px 18px rgba(190,50,130,.25)}
+button.yes{color:#fff;background:linear-gradient(135deg,#ff6fa5,#b86bff)}
+button:focus-visible{outline:3px solid #7b3fe4;outline-offset:3px}
+.run{position:relative;z-index:5;transition:transform .25s ease-out}
+.env{position:relative;width:230px;height:150px;margin:6px auto 22px;border-radius:14px;background:#ff8fbc;box-shadow:0 20px 35px rgba(180,40,110,.35);animation:float 3.5s ease-in-out infinite}
+.env i{position:absolute;inset:0;border-radius:14px}
+.flap{background:linear-gradient(#ff6fa5,#ff9cc4);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:2}
+.pocket{background:linear-gradient(#ffc4da,#ff9fc3);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env b{position:absolute;left:92px;top:66px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2457f,#98134f);color:#ffe1ec;font-size:22px;line-height:46px;z-index:3}
+.open .flap{transform:rotateX(180deg)}.open b{display:none}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+.from{font:400 1.6rem 'Marck Script',cursive;margin:6px 0 14px}
+svg{width:230px;max-width:100%;filter:drop-shadow(0 14px 14px rgba(160,40,100,.3));animation:float 4s ease-in-out infinite}
+textarea{width:100%;border:2px solid #ffb6d5;border-radius:20px;padding:14px;font:inherit;color:inherit;background:#fff}
+small{display:block;margin-top:8px}
+#back{background:none;box-shadow:none;font-size:.95rem}
+.petal{position:fixed;top:-30px;width:16px;height:20px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#fff,#ff7fb0);pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(90px,110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.env,svg{animation:none}.petal{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="on">
+ <div class="env"><i class="pocket"></i><i class="flap"></i><b>♥</b></div>
+ <h1>Фарангиз, это письмо для тебя, потому что ты красивая</h1>
+ <div class="from">От Абдуллоха</div>
+ <p>Прочитаешь письмо?</p>
+ <button class="yes" onclick="openLetter()">Да</button><button class="run">Нет</button>
+</section>
+<section><svg id="bouquet" viewBox="0 0 220 230" aria-label="Букет цветов"></svg><h1>Это тебе, просто чтобы ты улыбнулась</h1><button class="yes" onclick="go(2)">Дальше</button></section>
+<section><h1>Чай или кофе?</h1><button onclick="pick('Напиток','Чай')">🍵 Чай</button><button onclick="pick('Напиток','Кофе')">☕ Кофе</button></section>
+<section><h1>Что выберешь?</h1><button onclick="pick('Сладкое','Шоколад')">🍫 Шоколад</button><button onclick="pick('Сладкое','Мороженое')">🍨 Мороженое</button></section>
+<section><h1>Идеальный вечер это…</h1><button onclick="pick('Вечер','Прогулка')">🌆 Прогулка</button><button class="run">Ничего</button></section>
+<section><h1>Может, увидимся сегодня?</h1><button class="yes" onclick="pick('Встреча','Да, сегодня')">Да, с радостью</button><button class="run">Давай в другой день</button><button class="run">Пока нет</button></section>
+<section><h1>Хочешь что-то добавить?</h1><textarea id="msg" rows="4" placeholder="Напиши что угодно: удобное время или если сегодня не получается"></textarea><button class="yes" id="sendBtn" onclick="send()">Отправить ответ</button><small>Твои ответы и это сообщение придут Абдуллоху в Telegram</small></section>
+<section><h1 id="end"></h1><p>Ответ отправлен.</p><button onclick="change()">Передумала? Изменить ответ</button></section>
+<button id="back" onclick="go(now-1)" hidden>← Назад</button>
+</main>
+<script>
+// Shu ikki qatorni to‘ldiring
+const BOT_TOKEN = "9123293925:AAHBCC015CIf_fwU-vxMTHLNYeQEDDOFzdo";
+const CHAT_ID = "CHAT_ID_RAQAMINGIZ";
+
+const s = document.querySelectorAll("section"), a = {};
+let now = 0, sent = false;
+function go(n){
+  document.querySelectorAll(".run").forEach(b => { b.style.transform = ""; b.home = null; });
+  s[now].classList.remove("on"); s[now = n].classList.add("on");
+  back.hidden = n < 3 || n > 6;
+}
+function pick(k, v){ a[k] = v; go(now + 1); }
+function openLetter(){ document.querySelector(".env").classList.add("open"); setTimeout(() => go(1), 800); }
+function change(){ sendBtn.disabled = false; sendBtn.textContent = "Отправить ответ"; go(5); }
+
+function flee(e){
+  e.preventDefault();
+  const b = e.currentTarget;
+  b.home = b.home || b.getBoundingClientRect();
+  const h = b.home, w = Math.min(h.width, 150);
+  b.style.width = w + "px";
+  const others = [...document.querySelectorAll("section.on button, section.on textarea, #back")].filter(o => o !== b).map(o => o.getBoundingClientRect());
+  const old = b.getBoundingClientRect();
+  let x, y;
+  for (let i = 0; i < 60; i++){
+    x = 8 + Math.random() * (innerWidth - w - 16);
+    y = 8 + Math.random() * (innerHeight - h.height - 16);
+    const hit = [...others, old].some(r => x < r.right && x + w > r.left && y < r.bottom && y + h.height > r.top);
+    if (!hit) break;
+  }
+  b.style.transform = `translate(${x - h.left}px, ${y - h.top}px)`;
+}
+document.querySelectorAll(".run").forEach(b => ["pointerenter","pointerdown","click"].forEach(t => b.addEventListener(t, flee)));
+
+// guldasta
+let art = "";
+[[110,120],[75,100],[145,100],[55,135],[165,135]].forEach(([x,y]) => art += `<path d="M110 215Q${x} 180 ${x} ${y}" stroke="#5fa878" stroke-width="5" fill="none"/>`);
+[[110,62,"#ff5c93"],[66,82,"#c58bff"],[154,82,"#ff9a76"],[48,128,"#ffb3cf"],[172,128,"#ff6fb5"],[110,116,"#ff86a8"]].forEach(([x,y,c]) => {
+  for (let i = 0; i < 6; i++) art += `<ellipse cx="${x}" cy="${y-17}" rx="13" ry="19" fill="${c}" stroke="#fff" stroke-width="1.5" transform="rotate(${i*60} ${x} ${y})"/>`;
+  art += `<circle cx="${x}" cy="${y}" r="10" fill="#ffd56b"/>`;
+});
+bouquet.innerHTML = art + '<path d="M70 160L150 160L120 228H100Z" fill="#fff0f6" stroke="#ff9cc4" stroke-width="3"/><path d="M110 180l-24-10v22zM110 180l24-10v22z" fill="#d6336c"/>';
+
+for (let i = 0; i < 18; i++){
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.style.cssText = `left:${Math.random()*100}vw;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s`;
+  document.body.append(p);
+}
+
+async function send(){
+  sendBtn.disabled = true; sendBtn.textContent = "Отправляю…";
+  const text = (sent ? "🔄 Новый ответ (изменён)\n" : "💌 Ответ от Фарангиз\n") + Object.entries(a).map(([k,v]) => k + ": " + v).join("\n") + "\nСообщение: " + (msg.value || "—");
+  try {
+    const r = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage",
+      { method: "POST", body: new URLSearchParams({ chat_id: CHAT_ID, text }) });
+    if (!r.ok) throw 0;
+    sent = true;
+    end.textContent = "Ура! До встречи, Фарангиз 🌷";
+    go(7);
+  } catch {
+    sendBtn.disabled = false; sendBtn.textContent = "Не отправилось, попробовать ещё раз";
+  }
+}
+</script>
+</body>
+</html>
